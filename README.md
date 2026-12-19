@@ -1,6 +1,6 @@
 # Quick start for reviewers
 
-HomeCafe finds US homes to buy or rent and explains how each listing fits your search. Try the browser preview with fictional sample homes, then connect the same widget to ChatGPT. **No listings API key is required.**
+HomeCafe finds US homes to buy or rent and explains how each listing fits your search. You can adjust your preferences and compare up to three homes in a browser or inside ChatGPT.
 
 ### What you need
 
@@ -10,11 +10,11 @@ HomeCafe finds US homes to buy or rent and explains how each listing fits your s
 
 ### Start the demo
 
-1. Open a terminal. Replace `<repository-url>` with the Git clone URL from the reviewer invitation. The first command downloads the project and the second opens its folder.
+1. Open Terminal or PowerShell. The first command downloads the project from GitHub and the second opens its folder.
 
    ```sh
-   git clone <repository-url> HomeCafe
-   cd HomeCafe
+   git clone https://github.com/BelemCLC/homecafe.git
+   cd homecafe
    ```
 
 2. Install the project dependencies once.
@@ -22,6 +22,8 @@ HomeCafe finds US homes to buy or rent and explains how each listing fits your s
    ```sh
    npm install
    ```
+
+   **Optional live listings.** Skip this step to try fictional sample homes without an API key. For live listings, copy `.env.example` to `.env` in the project folder, add your own key after `REALTY_API_KEY=`, and save. See [Real listings](#real-listings) for setup and quota details.
 
 3. Build the widget, start HomeCafe on port 8000 and open a temporary HTTPS tunnel.
 
@@ -37,7 +39,7 @@ The tunnel is public. Anyone with the URL can use the demo and consume any confi
 
 1. In ChatGPT on the web, enable **Developer mode** in Settings under Apps → Advanced settings if required by your account.
 2. Open [Plugins](https://chatgpt.com/plugins), select **+** or **Add**, then **Add custom MCP server**.
-3. Name it **HomeCafe**, select the public HTTPS option and paste the entire **ChatGPT MCP URL** printed by the demo, including `/mcp`. Choose **None** for authentication if asked.
+3. Name it **HomeCafe**, select the public HTTPS option and paste the entire **ChatGPT MCP URL** printed by the demo, including `/mcp`. Set **Authentication** to **None** if that field appears.
 4. Review the connection, create the plugin and check that `search_homes` appears. In a new chat type `@` and choose **HomeCafe**. See [OpenAI’s connection guide](https://developers.openai.com/plugins/deploy/connect-chatgpt) for workspace-specific options.
 
 ### Three prompts to try
@@ -47,8 +49,6 @@ The tunnel is public. Anyone with the URL can use the demo and consume any confi
 3. In a **new chat**, try “Find a three-bedroom home to buy in Austin under $600k. A garage would be nice.”
 
 ## How HomeCafe works
-
-Search US homes for sale or rent in ChatGPT, see why each home matched, relax preferences and compare up to three homes. Live listings are optional. With no API keys, the demo uses deterministic fictional listings.
 
 ```text
 ChatGPT → search_homes tool → scoring → widget
