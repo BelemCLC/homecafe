@@ -1,0 +1,38 @@
+{
+  "name": "homecafe",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build-widget.mjs",
+    "start": "tsx server/server.ts",
+    "demo": "npm run build && tsx server/server.ts --demo",
+    "dev": "npm run build && npm start",
+    "typecheck": "tsc --noEmit",
+    "tunnel": "cloudflared tunnel --url http://localhost:8000",
+    "tunnel:8001": "cloudflared tunnel --url http://localhost:8001",
+    "probe": "tsx scripts/probe.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.7",
+    "@modelcontextprotocol/sdk": "^1.32",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^5",
+    "react": "^19",
+    "react-dom": "^19",
+    "zod": "^3"
+  },
+  "devDependencies": {
+    "@types/cors": "^2",
+    "@types/express": "^5",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "^0.25",
+    "tsx": "^4.19",
+    "typescript": "^5.9"
+  }
+}

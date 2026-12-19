@@ -1,0 +1,64 @@
+article {cursor:pointer}
+button.detailLink {display:block;padding:0;text-align:left;border:0;background:none;min-height:0;width:fit-content;
+  font-size:20px;line-height:1.22;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.035em;border-radius:4px}
+.detailLink:hover {text-decoration:underline;text-underline-offset:3px}
+.missing {display:grid;justify-items:center;gap:3px;color:#475451;font-size:12px;padding-top:21px}
+.missing svg {transform:none}
+.badge.unknown {color:#444}
+.counter {position:absolute;right:9px;bottom:9px;background:#111c;color:white;padding:4px 9px;font-size:11px;border-radius:24px}
+.signals {display:flex;gap:6px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12px}
+.signals:empty {display:none}
+.signal {background:var(--wash);color:var(--teal);padding:4px 8px;border-radius:8px;font-weight:600}
+.saving {font-weight:600;color:var(--teal)}
+.why {font-size:12px;color:var(--muted);line-height:1.45}
+.why strong {display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.body .why {padding-block:12px 4px;border-top:1px solid var(--line)}
+button.chip {border:1px dashed var(--muted);min-height:26px;cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.provenance {border-top:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;color:var(--muted);font-size:12px}
+.provenance .link {font-size:12px;color:var(--ink)}
+.sampleWarning {color:#874a04;background:#fff4da;padding:5px 10px;border-radius:8px}
+[data-theme=dark] .sampleWarning {color:#fcd48a;background:#392b17}
+dialog.explain {width:min(390px,calc(100% - 28px));margin:auto;padding:20px;border:1px solid var(--line);border-radius:18px;text-align:left;font-size:13px;font-weight:400}
+.explain p,.details p {text-align:left;padding:12px 0 0;line-height:1.55}
+.explain ul {padding:0;list-style:none}
+.explain li {display:flex;align-items:center;gap:8px;margin:7px 0}
+.explain .chip {min-width:86px}
+.explain .primary {margin-top:16px}
+.details {padding:0 max(18px,calc((100% - 980px)/2)) 18px}
+.details header {padding-inline:0;justify-content:flex-start;gap:12px}
+.details header button {width:auto}
+.overview {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+.gallery {border-radius:18px;overflow:hidden;height:auto;aspect-ratio:4/3}
+.gallery .listingImage {object-fit:contain;background:#161616}
+.gallery button {position:absolute;width:38px;height:38px;border:0;background:#111c;color:white;font-size:26px}
+.gallery button:first-of-type {left:10px}
+.gallery button:last-of-type {right:10px}
+.intro {display:flex;flex-direction:column;gap:10px}
+.intro h2 {font-size:26px;line-height:1.2;letter-spacing:-.04em}
+.intro .why {font-size:13px}
+.detailActions {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.detailActions [aria-pressed=true] {color:var(--card);background:var(--ink)}
+.details .excerpt {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:0}
+.details>h2 {margin:24px 0 10px}
+.details dl {display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0;border:1px solid var(--line);border-radius:14px;padding:16px}
+.details dt {color:var(--muted);font-size:12px}
+.details dd {margin:3px 0 0;font-weight:600}
+.details :is(th,td) {min-width:112px}
+.details td .chip {white-space:nowrap}
+.details .provenance,.comparison .provenance {padding-inline:0;margin-top:16px}
+@media(max-width:760px) {
+  .overview {grid-template-columns:auto;gap:16px}
+  .gallery {aspect-ratio:16/10;width:100%;min-width:0}
+  .details dl {grid-template-columns:repeat(2,1fr)}
+  .details .tableWrap {border:none;overflow:visible}
+  .details table,.details tbody {display:block}
+  .details thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .details tr {display:grid;grid-template-columns:auto 1fr auto;gap:5px 12px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+  .details tr>:is(th,td) {background:none;position:static;box-shadow:none;border:0;padding:0;min-width:0}
+  .details th {grid-column:1/3;font-weight:600}
+  .details th small {display:inline;margin-left:6px}
+  .details td:last-child {grid-area:1/3/3/4}
+  .details td:nth-child(2)::before,.details td:nth-child(3)::before {display:block;color:var(--muted);font-size:11px}
+  .details td:nth-child(2)::before {content:"Your target"}
+  .details td:nth-child(3)::before {content:"This home"}
+}
